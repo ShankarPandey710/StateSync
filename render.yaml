@@ -1,0 +1,17 @@
+# Render blueprint for the backend (set MONGODB_URI to your MongoDB Atlas string)
+services:
+  - type: web
+    name: statesync-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false
